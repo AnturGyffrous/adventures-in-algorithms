@@ -1,4 +1,6 @@
-﻿namespace AdventuresInAlgorithms;
+﻿using System.Text;
+
+namespace AdventuresInAlgorithms;
 
 public sealed record LinkedList<T>(T? Value, LinkedList<T>? Tail)
 {
@@ -7,12 +9,13 @@ public sealed record LinkedList<T>(T? Value, LinkedList<T>? Tail)
     public bool IsEmpty => this == Empty;
     public override string ToString()
     {
-        var s = "";
+        var s = new StringBuilder();
         for (var list = this; !list.IsEmpty; list = list.Tail!)
         {
-            s += list.Value + " ";
+            s.Append(list.Value);
+            s.Append(" ");
         }
 
-        return s;
+        return s.ToString().Trim();
     }
 }
