@@ -18,4 +18,14 @@ public sealed record LinkedList<T>(T? Value, LinkedList<T>? Tail)
 
         return s.ToString().Trim();
     }
+    public LinkedList<T> Reverse()
+    {
+        var result = Empty;
+        for (var list = this; !list.IsEmpty; list = list.Tail!)
+        {
+            result = result.Push(list.Value!);
+        }
+
+        return result;
+    }
 }
